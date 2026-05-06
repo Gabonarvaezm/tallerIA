@@ -1,26 +1,151 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
 
+/* ─────────────────────────────────────────
+   RRW ULTRA-PREMIUM — Design Tokens
+───────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand colors */
+  --color-obsidian:   #0B0B0B;
+  --color-white:      #FFFFFF;
+  --color-grey-light: #F5F5F5;
+  --color-grey-mid:   #EEEEEE;
+  --color-grey-dim:   #DADADA;
+  --color-electric:   #4A80FF;
+  --color-electric-2: #5E92FF;
+  --color-surface:    #F9F9F9;
+  --color-on-surface: #1A1C1C;
+  --color-outline:    #747878;
+  --color-outline-v:  #C4C7C7;
+
+  /* Typography */
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* Spacing scale (8px unit) */
+  --space-1:  8px;
+  --space-2:  16px;
+  --space-3:  24px;
+  --space-4:  32px;
+  --space-6:  48px;
+  --space-8:  64px;
+  --space-12: 96px;
+  --space-15: 120px;
+
+  /* Container */
+  --container-max: 1440px;
+  --gutter:        24px;
+  --margin-edge:   64px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─────────────────────────────────────────
+   RESET & BASE
+───────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ─────────────────────────────────────────
+   LAYOUT UTILITIES
+───────────────────────────────────────── */
+.container-rrw {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--margin-edge);
+}
+
+@media (max-width: 768px) {
+  .container-rrw {
+    padding-inline: var(--space-3);
+  }
+}
+
+.section-gap {
+  padding-block: var(--space-15);
+}
+
+@media (max-width: 768px) {
+  .section-gap {
+    padding-block: var(--space-8);
+  }
+}
+
+/* ─────────────────────────────────────────
+   TYPOGRAPHY SCALE
+───────────────────────────────────────── */
+.text-display-xl {
+  font-family: var(--font-body);
+  font-size: clamp(40px, 5.5vw, 80px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.04em;
+}
+
+.text-display-lg {
+  font-family: var(--font-body);
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.text-headline-md {
+  font-family: var(--font-body);
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.text-body-lg {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.text-body-md {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.text-label-caps {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.0;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ─────────────────────────────────────────
+   GLOBAL FOCUS & SELECTION
+───────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-electric);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: var(--color-electric);
+  color: var(--color-white);
 }
